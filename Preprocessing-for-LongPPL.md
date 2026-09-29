@@ -1,0 +1,3 @@
+When using the LongPPL metric, models have an incentive to report probabilities different from their true beliefs. To fix this, we need to preprocess the distributions in a similar way as with clipped perplexity.
+
+The preprocessing is to remove words from the distribution that would not be chosen as keywords by LongPPL.  Suppose there are 20 words in the distribution.  For each word, we have to compute its probability under the discovery model and the base model.  If the word fails the discovery check, then we remove it from the distribution and re-normalize.  This might result in all 20 words being eliminated.  In that case, we have to prompt the model for additional words.
